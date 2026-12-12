@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOD GAME STORE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080e0a;
+ color:white;
+ font-family:Tahoma,Arial;
+}
+header{
+ background:#111c14;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #65f58a;
+}
+h1{color:#65f58a;font-size:25px}
+header p{color:#aaa;font-size:13px}
+.container{padding:18px;max-width:650px;margin:auto}
+.hero{
+ background:linear-gradient(135deg,#183d26,#102016);
+ padding:25px;
+ border-radius:18px;
+ text-align:center;
+ margin-bottom:22px;
+}
+.hero h2{color:#65f58a}
+.search{
+ width:100%;
+ padding:15px;
+ border:1px solid #35553c;
+ border-radius:12px;
+ background:#142019;
+ color:white;
+ font-size:15px;
+ margin-bottom:18px;
+}
+.categories{display:flex;gap:8px;flex-wrap:wrap}
+.categories button{
+ background:#1b3021;
+ color:#65f58a;
+ border:1px solid #35553c;
+ padding:10px 15px;
+ border-radius:20px;
+}
+h3{color:#65f58a}
+.games{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.game{
+ background:#142019;
+ padding:16px 10px;
+ border-radius:15px;
+ text-align:center;
+ border:1px solid #263d2d;
+}
+.game .emoji{font-size:38px}
+.game h4{font-size:14px}
+.game p{font-size:11px;color:#aaa}
+.game button{
+ background:#65f58a;
+ color:#07100a;
+ border:0;
+ padding:10px 15px;
+ border-radius:9px;
+ font-weight:bold;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#888;
+ font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 MOD GAME STORE</h1>
+<p>فروشگاه معرفی بازی‌های رایگان</p>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<h2>به دنیای بازی‌ها خوش آمدی!</h2>
+<p>بازی مورد علاقه‌ات رو پیدا کن.</p>
+</div>
+
+<input class="search" id="search"
+placeholder="🔍 جست‌وجوی بازی..."
+oninput="filterGames()">
+
+<div class="categories">
+<button onclick="filterCategory('همه')">همه</button>
+<button onclick="filterCategory('اکشن')">اکشن</button>
+<button onclick="filterCategory('ماشینی')">ماشینی</button>
+<button onclick="filterCategory('ماجراجویی')">ماجراجویی</button>
+</div>
+
+<h3>🔥 بازی‌های پیشنهادی</h3>
+
+<div class="games" id="games">
+
+<div class="game" data-category="اکشن">
+<div class="emoji">🎯</div>
+<h4>کالاف دیوتی موبایل</h4>
+<p>معرفی بازی و نسخه رسمی</p>
+<button onclick="showGame('کالاف دیوتی موبایل')">مشاهده</button>
+</div>
+
+<div class="game" data-category="ماجراجویی">
+<div class="emoji">⛏️</div>
+<h4>ماینکرفت</h4>
+<p>ماجراجویی و ساخت‌وساز</p>
+<button onclick="showGame('ماینکرفت')">مشاهده</button>
+</div>
+
+<div class="game" data-category="ماجراجویی">
+<div class="emoji">🧱</div>
+<h4>روبلاکس</h4>
+<p>دنیای سرگرمی</p>
+<button onclick="showGame('روبلاکس')">مشاهده</button>
+</div>
+
+<div class="game" data-category="ماشینی">
+<div class="emoji">🏎️</div>
+<h4>آسفالت</h4>
+<p>مسابقات اتومبیل‌رانی</p>
+<button onclick="showGame('آسفالت')">مشاهده</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+MOD GAME STORE<br>
+نسخه آزمایشی 1.0
+</footer>
+
+<script>
+function showGame(name){
+ alert('بازی انتخاب‌شده: '+name+
+ '\nبرای دریافت، از منبع رسمی بازی استفاده کن.');
+}
+let currentCategory='همه';
+
+function filterCategory(category){
+ currentCategory=category;
+ filterGames();
+}
+
+function filterGames(){
+ const search=document.getElementById('search').value;
+ document.querySelectorAll('.game').forEach(game=>{
+ const name=game.querySelector('h4').innerText;
+ const matchName=name.includes(search);
+ const matchCategory=currentCategory==='همه' ||
+ game.dataset.category===currentCategory;
+ game.style.display=matchName && matchCategory?'block':'none';
+ });
+}
+</script>
+
+</body>
+</html>
